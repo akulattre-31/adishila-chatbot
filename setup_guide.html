@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdiShila Chatbot - Setup & Submission Guide</title>
+    <style>
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            line-height: 1.6; 
+            max-width: 800px; 
+            margin: 40px auto; 
+            padding: 20px; 
+            color: #333; 
+        }
+        h1, h2, h3 { color: #1a1a1a; }
+        h1 { border-bottom: 2px solid #d4af37; padding-bottom: 10px; }
+        h2 { border-bottom: 1px solid #ddd; padding-bottom: 5px; margin-top: 30px; }
+        code { background: #f4f4f4; padding: 2px 5px; border-radius: 4px; font-family: monospace; }
+        pre { background: #f4f4f4; padding: 15px; border-radius: 8px; overflow-x: auto; font-family: monospace; }
+        .success { color: #155724; background-color: #d4edda; border: 1px solid #c3e6cb; padding: 10px; border-radius: 4px; margin: 10px 0; }
+        .note { border-left: 4px solid #d4af37; padding-left: 15px; color: #666; font-style: italic; background: #faf9f5; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+
+    <h1>AdiShila Chatbot Submission Guide</h1>
+    <p>This document serves as the final submission artifact for the AdiShila chatbot assignment. It details the architecture, prompt engineering, deployment steps, and bug fixes applied.</p>
+
+    <h2>1. Architecture & Tool Choice</h2>
+    <ul>
+        <li><strong>Backend:</strong> <code>FastAPI</code> (Python) for robust, async API routing.</li>
+        <li><strong>LLM SDK:</strong> <code>groq</code> Python SDK using the <code>llama3-8b-8192</code> model for optimal speed and cost.</li>
+        <li><strong>Frontend:</strong> Vanilla HTML/CSS/JS hosted on Netlify, styled with a Dark Crystal Glassmorphism theme.</li>
+        <li><strong>Hosting:</strong> Render (Backend) and Netlify (Frontend).</li>
+    </ul>
+
+    <h2>2. Prompt Engineering Approach</h2>
+    <p>The system prompt establishes the <strong>Shilavani</strong> persona and injects the comprehensive knowledge base directly into the context window. It includes:</p>
+    <ul>
+        <li><strong>Brand Context:</strong> Shungite origins, C60 fullerene, and strict brand voice guidelines.</li>
+        <li><strong>Knowledge Base:</strong> Detailed specifications, wholesale/retail pricing, and MOQs for all 7 SKUs.</li>
+        <li><strong>Logistics:</strong> Dispatch locations, payment terms, and delivery timelines.</li>
+        <li><strong>12 Strict Conversation Rules:</strong> Explicit instructions for routing user intent to the correct SKU (e.g., Vastu = SKU 03, Puja = SKU 02), handling wholesale queries, and forcing a Namaste greeting.</li>
+    </ul>
+
+    <h2>3. Trained Responses (15/15)</h2>
+    <p>The bot successfully handles the required 15 test interactions based on the instructions:</p>
+    <pre>
+1. What is shungite? Is it a crystal or gemstone?
+2. How do I know your shungite is real and not a fake?
+3. Does it actually protect from 5G and phone radiation?
+4. Which product is best for my puja room / home altar?
+5. I want to fix Vastu dosh in my home office.
+6. What are your wholesale prices and minimum order?
+7. How long does delivery take? Do you ship pan-India?
+8. Can I get samples before a bulk order?
+9. What if the product arrives broken?
+10. मुझे पूजा रूम के लिए कुछ चाहिए। क्या अच्छा रहेगा? (Hindi)
+11. Why is this better than black tourmaline?
+12. Can you do custom branding or white-label packaging?
+13. How do I use the Amrit Jal water purification set?
+14. This is expensive. Why not buy a regular crystal?
+15. Can I get exclusive distributorship for my state?
+    </pre>
+
+    <h2>4. Bug Fix Audit Log</h2>
+    <div class="success">
+        <strong>Bug 1 Fixed:</strong> Localhost hardcoding removed.<br>
+        <code>index.html</code> now explicitly uses the <code>https://adishila-chatbot.onrender.com/chat</code> URL for production.
+    </div>
+    <div class="success">
+        <strong>Bug 2 Fixed:</strong> API Key exposed in Frontend.<br>
+        The Groq API key is securely stored server-side on Render via the <code>GROQ_API_KEY</code> environment variable. <code>index.html</code> no longer contains <code>sk-ant-</code> or any <code>x-api-key</code> headers.
+    </div>
+
+    <h2>5. Deployment Checklist</h2>
+    <ol>
+        <li><strong>GitHub:</strong> Pushed <code>server.py</code> and <code>requirements.txt</code> to a private repo.</li>
+        <li><strong>Render:</strong> Connected the repo as a Web Service. Set start command to <code>uvicorn server:app --host 0.0.0.0 --port $PORT</code>.</li>
+        <li><strong>Render Env:</strong> Added <code>GROQ_API_KEY</code> to the Secret Environment Variables list.</li>
+        <li><strong>Frontend:</strong> Updated <code>BACKEND_URL</code> in <code>index.html</code>.</li>
+        <li><strong>Netlify:</strong> Dragged and dropped the <code>index.html</code> file to Netlify for static deployment.</li>
+        <li><strong>Smoke Test:</strong> Verified functionality via the live Netlify URL in an incognito window.</li>
+    </ol>
+
+    <h2>6. Proof Package Requirements Checklist</h2>
+    <p class="note">When submitting your video, ensure you record the following items exactly as outlined in Section 08:</p>
+    <ul>
+        <li>✅ <strong>Screenshot 1:</strong> Render environment variable masked (showing GROQ_API_KEY).</li>
+        <li>✅ <strong>Screenshot 2:</strong> <code>index.html</code> source code showing zero API keys exposed.</li>
+        <li>✅ <strong>Screenshot 3:</strong> Server logs showing successful <code>200 OK</code> traffic.</li>
+        <li>✅ <strong>Video Recording:</strong> 3-minute Loom video demonstrating the bot answering questions, showing Render dashboard, and viewing page source.</li>
+    </ul>
+
+    <p><em>End of Documentation</em></p>
+
+</body>
+</html>
